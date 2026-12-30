@@ -1,0 +1,31 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+coverage/
+tests/tmp/
+
+# Tauri/Rust + installer build outputs (GitHub rejects files >100 MB)
+src-tauri/target/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.blockmap
+
+# Caches / editor / OS
+*.tsbuildinfo
+.vite/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

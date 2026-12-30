@@ -1,0 +1,51 @@
+appId: com.wildan.faceattendance
+productName: Wildan Face Attendance
+copyright: Copyright © 2026 Wildan
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - node_modules/**/*
+  - '!node_modules/**/*.{md,ts,map,d.ts}'
+extraResources:
+  - from: resources/models
+    to: models
+    filter:
+      - '**/*'
+  - from: LICENSE
+    to: licenses/APP-LICENSE.txt
+  - from: README.md
+    to: README.md
+asar: true
+asarUnpack:
+  - '**/node_modules/better-sqlite3-multiple-ciphers/**'
+  - '**/node_modules/onnxruntime-node/**'
+  - '**/node_modules/pdfkit/js/data/**'
+npmRebuild: false
+nodeGypRebuild: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: WildanFaceAttendance-Setup.${ext}
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Wildan Face Attendance
+  uninstallDisplayName: Wildan Face Attendance
+  include: build/installer.nsh
+  deleteAppDataOnUninstall: false
+  artifactName: WildanFaceAttendance-Setup.exe
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
